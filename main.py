@@ -14,9 +14,11 @@ for i in range(10,33):
 
 print(list)
 print(range(10,32))'''
-
-x = int(input("Give me a number in base 10 please? "))
-base = int(input("What base do you want it to be converted to? (2-32) "))
+print("Welcome to the Number Base Converter!")
+print("We can help convert numbers in base 10 to any base between 2 an 36.")
+option = str(input("Would you go from base 10 or to base 10? (To, From)"))
+x = (input("Give me a number in that base please? "))
+base = int(input("What base is it from or to be converted to? "))
 
 letters = ['A','B','C','D','E','F','G','H','I','J','K','L','M',
            'N','O','P','Q','R','S','T','U','V','W','X','Y','Z']
@@ -35,6 +37,28 @@ def convert(x, base):
     final = "".join(bits[::-1])
     print(final)
 
-convert(x, base)
+def base_to_decimal(x, base):
+    x = str(x)
+    x = x.upper()
+    decimal = 0
+    power = len(x) - 1
 
+    for i in x:
+        if i.isdigit():
+            value = int(i)
+        else:
+            value = letters.index(i) + 10
+
+        if value >= base:
+            raise ValueError(f"Digit {i} is invalid for base {base}")
+
+        decimal += value * (base ** power)
+        power -= 1
+
+    print(decimal)
+
+if option == "To":
+    base_to_decimal(x,base)
+else:
+    convert(x, base)
 
